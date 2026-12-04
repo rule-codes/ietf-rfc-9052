@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 9052", targets: ["RFC 9052"])
+        .library(name: "IETF RFC 9052", targets: ["IETF RFC 9052"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -23,16 +23,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 9052",
+            name: "IETF RFC 9052",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 8949", package: "ietf-rfc-8949"),
             ]
         ),
         .testTarget(
-            name: "RFC 9052 Tests",
+            name: "IETF RFC 9052 Tests",
             dependencies: [
-                .target(name: "RFC 9052")
+                .target(name: "IETF RFC 9052")
             ]
         ),
     ],

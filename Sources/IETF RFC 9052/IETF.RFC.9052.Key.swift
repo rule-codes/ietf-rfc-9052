@@ -43,12 +43,15 @@ extension IETF.RFC.`9052` {
             }
             try self.init(value)
         }
+    }
+}
 
-        private static func isIdentifier(_ value: IETF.RFC.`8949`.Value) -> Bool {
-            switch value {
-            case .unsigned, .negative, .text: true
-            default: false
-            }
+extension IETF.RFC.`9052`.Key {
+
+    private static func isIdentifier(_ value: IETF.RFC.`8949`.Value) -> Bool {
+        switch value {
+        case .unsigned, .negative, .text: true
+        default: false
         }
     }
 }
