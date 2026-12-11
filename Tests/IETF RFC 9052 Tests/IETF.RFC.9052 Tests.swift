@@ -77,6 +77,21 @@ extension IETF.RFC.`9052` {
         }
 
         @Test
+        func `integer and text labels are accepted and parameters it does not interpret are kept`() throws {
+            let key = try IETF.RFC.`9052`.Key([1: 2, -7: 1, "custom": "kept", 99: .bytes([1])])
+            #expect(key.parameters.map(\.key) == [1, -7, "custom", 99])
+            #expect(key["custom"] == "kept")
+            #expect(key[99] == .bytes([1]))
+        }
+
+        @Test
+        func `a map that repeats a label is refused by CBOR decoding`() {
+            #expect(throws: IETF.RFC.`9052`.Error.cbor(.duplicateKey(at: 3))) {
+                try IETF.RFC.`9052`.Key(decoding: [0xa2, 0x01, 0x02, 0x01, 0x02])
+            }
+        }
+
+        @Test
         func `bytes that are not CBOR are refused with the CBOR error`() {
             #expect(throws: IETF.RFC.`9052`.Error.cbor(.truncated(at: 1))) {
                 try IETF.RFC.`9052`.Key(decoding: [0xa1])
