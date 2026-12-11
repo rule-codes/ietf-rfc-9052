@@ -1,6 +1,5 @@
 extension IETF.RFC.`9052` {
 
-    /// A COSE_KeySet (section 7): an array of keys.
     public struct KeySet: Sendable, Hashable {
 
         public let keys: [Key]
