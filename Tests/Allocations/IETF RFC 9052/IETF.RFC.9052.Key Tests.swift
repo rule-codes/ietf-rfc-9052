@@ -5,8 +5,9 @@
 
     extension Allocations {
         @Test
-        func `IETF.RFC.9052.Key.init(decoding:) keeps the pairs of the decoded map`() {
-            Self.record("IETF.RFC.`9052`.Key.init(decoding:)", expected: 1) {
+        func `IETF.RFC.9052.Key.init(decoding:) decodes a map and keeps its pairs`() {
+            // CEILING: the CBOR decoder of IETF RFC 8949 builds the map and its pairs; the key keeps the pairs.
+            Self.record("IETF.RFC.`9052`.Key.init(decoding:)", expected: 5) {
                 Benchmark.consume(try? IETF.RFC.`9052`.Key(decoding: [0xA1, 0x01, 0x04]))
             }
         }
