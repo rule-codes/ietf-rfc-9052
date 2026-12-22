@@ -56,7 +56,7 @@ extension IETF.RFC.`9052`.Key {
     }
 
     public var keyType: IETF.RFC.`8949`.Value {
-        guard let keyType = self[Label.keyType] else { preconditionFailure("checked when the key was made") }
+        guard let keyType = self[Label.keyType] else { preconditionFailure() }
         return keyType
     }
 

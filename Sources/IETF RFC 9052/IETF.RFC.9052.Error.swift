@@ -1,6 +1,6 @@
 extension IETF.RFC.`9052` {
 
-    public enum Error: Swift.Error, Sendable, Equatable {
+    public enum Error: Swift.Error, Equatable {
 
         case cbor(IETF.RFC.`8949`.Error)
 
