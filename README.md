@@ -4,6 +4,13 @@ Use this package to read COSE keys (RFC 9052, section 7), the CBOR form in which
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-9052", branch: "main")`
+- `.product(name: "IETF RFC 9052", package: "ietf-rfc-9052")`
+
 ## Products
 
 - `IETF RFC 9052` (library)
