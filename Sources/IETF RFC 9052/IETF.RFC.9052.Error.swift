@@ -13,3 +13,5 @@ extension IETF.RFC.`9052` {
         case parameter(IETF.RFC.`8949`.Value)
     }
 }
+
+extension IETF.RFC.`9052`.Error: Swift.Hashable {}
