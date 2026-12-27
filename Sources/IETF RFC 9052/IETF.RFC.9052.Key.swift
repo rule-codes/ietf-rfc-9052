@@ -4,6 +4,8 @@ extension IETF.RFC.`9052` {
 
         public let parameters: [IETF.RFC.`8949`.Pair]
 
+        public let keyType: IETF.RFC.`8949`.Value
+
         public init(_ value: IETF.RFC.`8949`.Value) throws(IETF.RFC.`9052`.Error) {
             guard case .map(let pairs) = value else { throw .structure }
             for pair in pairs {
@@ -12,9 +14,10 @@ extension IETF.RFC.`9052` {
                 default: throw .label(pair.key)
                 }
             }
-            self.parameters = pairs
-            guard let keyType = self[Label.keyType] else { throw .missingKeyType }
+            guard let keyType = Self.value(of: Label.keyType, in: pairs) else { throw .missingKeyType }
             guard Self.isIdentifier(keyType) else { throw .parameter(Label.keyType) }
+            self.parameters = pairs
+            self.keyType = keyType
             if let keyID = self[Label.keyID], keyID.bytes == nil { throw .parameter(Label.keyID) }
             if let algorithm = self[Label.algorithm], !Self.isIdentifier(algorithm) {
                 throw .parameter(Label.algorithm)
@@ -47,17 +50,19 @@ extension IETF.RFC.`9052`.Key {
         default: false
         }
     }
+
+    private static func value(
+        of label: IETF.RFC.`8949`.Value,
+        in pairs: [IETF.RFC.`8949`.Pair]
+    ) -> IETF.RFC.`8949`.Value? {
+        pairs.first { $0.key == label }?.value
+    }
 }
 
 extension IETF.RFC.`9052`.Key {
 
     public subscript(label: IETF.RFC.`8949`.Value) -> IETF.RFC.`8949`.Value? {
-        parameters.first { $0.key == label }?.value
-    }
-
-    public var keyType: IETF.RFC.`8949`.Value {
-        guard let keyType = self[Label.keyType] else { preconditionFailure() }
-        return keyType
+        Self.value(of: label, in: parameters)
     }
 
     public var keyID: [UInt8]? { self[Label.keyID]?.bytes }
