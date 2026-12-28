@@ -92,6 +92,14 @@ extension IETF.RFC.`9052` {
         }
 
         @Test
+        func `a key that holds two different NaN labels is read again from what was written`() throws {
+            let bytes: [UInt8] = [0xa2, 0x01, 0x01, 0x00, 0xa2, 0xf9, 0x7e, 0x00, 0x00, 0xf9, 0x7e, 0x01, 0x00]
+            let key = try IETF.RFC.`9052`.Key(decoding: bytes)
+            #expect(IETF.RFC.`8949`.encode(key.value) == bytes)
+            #expect(try IETF.RFC.`9052`.Key(decoding: IETF.RFC.`8949`.encode(key.value)) == key)
+        }
+
+        @Test
         func `bytes that are not CBOR are refused with the CBOR error`() {
             #expect(throws: IETF.RFC.`9052`.Error.cbor(.truncated(at: 1))) {
                 try IETF.RFC.`9052`.Key(decoding: [0xa1])
