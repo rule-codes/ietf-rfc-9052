@@ -1,5 +1,7 @@
 # ietf-rfc-9052
 
+An independent implementation of IETF RFC 9052. Not affiliated with, endorsed by or certified by the IETF.
+
 Use this package to read COSE keys (RFC 9052, section 7), the CBOR form in which WebAuthn authenticators and other COSE users hand over public keys.
 
 Class: standard.
@@ -10,6 +12,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-9052", branch: "main")`
 - `.product(name: "IETF RFC 9052", package: "ietf-rfc-9052")`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
