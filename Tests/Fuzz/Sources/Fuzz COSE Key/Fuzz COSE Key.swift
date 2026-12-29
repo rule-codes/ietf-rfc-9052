@@ -22,12 +22,20 @@ public func fuzz(_ data: UnsafePointer<UInt8>?, _ size: Int) -> CInt {
         return 0
     }
 
-    let written = IETF.RFC.`8949`.encode(key.value)
+    let written = write(key)
     do throws(IETF.RFC.`9052`.Error) {
         let again = try IETF.RFC.`9052`.Key(decoding: written)
-        precondition(IETF.RFC.`8949`.encode(again.value) == written, "a written key is written otherwise when read again")
+        precondition(write(again) == written, "a written key is written otherwise when read again")
     } catch {
         preconditionFailure("a written key is refused: \(error)")
     }
     return 0
+}
+
+private func write(_ key: IETF.RFC.`9052`.Key) -> [UInt8] {
+    do throws(IETF.RFC.`8949`.Error) {
+        return try IETF.RFC.`8949`.encode(key.value)
+    } catch {
+        preconditionFailure("a key that was read is not written: \(error)")
+    }
 }

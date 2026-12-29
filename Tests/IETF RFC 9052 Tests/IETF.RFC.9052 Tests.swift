@@ -7,9 +7,9 @@ extension IETF.RFC.`9052` {
     struct Test {
 
         @Test
-        func `the Appendix C.7 key sets encode to the sizes the RFC gives`() {
-            #expect(IETF.RFC.`8949`.encode(Appendix.publicKeys).count == 481)
-            #expect(IETF.RFC.`8949`.encode(Appendix.privateKeys).count == 816)
+        func `the Appendix C.7 key sets encode to the sizes the RFC gives`() throws {
+            #expect(try IETF.RFC.`8949`.encode(Appendix.publicKeys).count == 481)
+            #expect(try IETF.RFC.`8949`.encode(Appendix.privateKeys).count == 816)
         }
 
         @Test
@@ -35,7 +35,7 @@ extension IETF.RFC.`9052` {
         func `a key decodes from its encoding and keeps its parameters in order`() throws {
             let set = try IETF.RFC.`9052`.KeySet(Appendix.publicKeys)
             let first = set.keys[0]
-            let decoded = try IETF.RFC.`9052`.Key(decoding: IETF.RFC.`8949`.encode(first.value))
+            let decoded = try IETF.RFC.`9052`.Key(decoding: try IETF.RFC.`8949`.encode(first.value))
             #expect(decoded == first)
             #expect(decoded.parameters.map(\.key) == [-1, -2, -3, 1, 2])
         }
@@ -95,8 +95,8 @@ extension IETF.RFC.`9052` {
         func `a key that holds two different NaN labels is read again from what was written`() throws {
             let bytes: [UInt8] = [0xa2, 0x01, 0x01, 0x00, 0xa2, 0xf9, 0x7e, 0x00, 0x00, 0xf9, 0x7e, 0x01, 0x00]
             let key = try IETF.RFC.`9052`.Key(decoding: bytes)
-            #expect(IETF.RFC.`8949`.encode(key.value) == bytes)
-            #expect(try IETF.RFC.`9052`.Key(decoding: IETF.RFC.`8949`.encode(key.value)) == key)
+            #expect(try IETF.RFC.`8949`.encode(key.value) == bytes)
+            #expect(try IETF.RFC.`9052`.Key(decoding: try IETF.RFC.`8949`.encode(key.value)) == key)
         }
 
         @Test
